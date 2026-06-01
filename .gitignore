@@ -1,0 +1,68 @@
+# =========================
+# SISTEMA OPERACIONAL
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# LOGS
+# =========================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# NODE (caso você evolua o projeto)
+# =========================
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# =========================
+# BUILD / DIST
+# =========================
+dist/
+build/
+out/
+
+# =========================
+# CACHE
+# =========================
+.cache/
+.parcel-cache/
+.vite/
+
+# =========================
+# AMBIENTE
+# =========================
+.env
+.env.local
+.env.*.local
+
+# =========================
+# IDEs / EDITORES
+# =========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# =========================
+# ARQUIVOS TEMPORÁRIOS
+# =========================
+*.tmp
+*.temp
+
+# =========================
+# TESTES
+# =========================
+coverage/
+
+# =========================
+# BANCO LOCAL (DEXIE / IndexedDB)
+# =========================
+# (normalmente não precisa ignorar, pois fica no navegador)

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>teste</title>
+  </head>
+  <body>
+    <h1>lista</h1>
+
+    <input type="text" id="titulo" placeholder="Digite uma tarefa" />
+    <button onclick="adicionarTarefa()">Adicionar</button>
+
+    <ul id="lista"></ul>
+
+    <!-- Importa a biblioteca -->
+    <script src="https://unpkg.com/dexie@latest/dist/dexie.js"></script>
+
+    <script>
+      // Cria o banco
+      const db = new Dexie("MeuBanco");
+
+      // define a estrutura do que vai receber "++id" faz o auto incremento do id
+      db.version(1).stores({
+        tarefas: "++id, titulo, concluida",
+      });
+
+      async function adicionarTarefa() {
+        const titulo = document.getElementById("titulo").value;
+
+        if (!titulo) return alert("Digite uma tarefa!");
+
+        await db.tarefas.add({
+          titulo,
+          concluida: false,
+        });
+
+        document.getElementById("titulo").value = "";
+        listarTarefas();
+      }
+
+      async function listarTarefas() {
+        const lista = document.getElementById("lista");
+        lista.innerHTML = "";
+
+        const tarefas = await db.tarefas.toArray();
+
+        tarefas.forEach((t) => {
+          const li = document.createElement("li");
+
+          li.innerHTML = `
+          ${t.titulo} 
+          [${t.concluida ? "✔️" : "❌"}]
+          <button onclick="concluirTarefa(${t.id})">Concluir</button>
+          <button onclick="deletarTarefa(${t.id})">Excluir</button>
+        `;
+
+          lista.appendChild(li);
+        });
+      }
+
+      async function concluirTarefa(id) {
+        await db.tarefas.update(id, { concluida: true });
+        listarTarefas();
+      }
+
+      async function deletarTarefa(id) {
+        await db.tarefas.delete(id);
+        listarTarefas();
+      }
+
+      listarTarefas();
+    </script>
+  </body>
+</html>
